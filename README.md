@@ -21,8 +21,16 @@ I build and maintain backend services, automate operational workflows and integr
 | [StormRelay](https://github.com/DizzyZ7/StormRelay) | Incident response and reliability engineering | Independent engineering project; implementation review ongoing |
 | [QA Microservices E2E](https://github.com/DizzyZ7/qa-microservices-e2e-playwright-py) | API/UI/database testing with Python | Public test framework; implementation review ongoing |
 
+## Additional engineering evidence
+
+- [Sentinel](https://github.com/DizzyZ7/Sentinel) — security-oriented CLI regression tests for redaction, baseline comparison and policy gates.
+- [ForgeQuorum](https://github.com/DizzyZ7/Forge-Quorum) — developer tooling; Python CLI and reusable engineering workflows, not an autonomous scheduler.
+- [CargoPulse](https://github.com/DizzyZ7/CargoPulse) — .NET infrastructure foundation and CI checks; business workflows are not claimed as implemented.
+- [TelcoNet Guardian](https://github.com/DizzyZ7/TelcoNet-Guardian) — async monitoring and Prometheus integration prototype.
+
 ## Commercial experience
 
+- **Техфорвард:** Python scripts, data processing utilities, API components, Git and automated checks.
 - **HoReCa:** application support and automation for five restaurant chains; Usedesk, Mindbox, RocketData, Telegram, webhooks, migration and operational troubleshooting.
 - **MedTech (Медклик):** web-service support and integrations, survey workflow automation with BotMother and Albato, investigation of a phishing incident and remediation of code injection.
 - **Independent engineering:** backend services, product prototypes and integrations. These are separate from commercial employment.
@@ -36,6 +44,6 @@ I build and maintain backend services, automate operational workflows and integr
 
 For technical review, see the [evidence index](docs/CAREER_EVIDENCE.md). Project-specific technologies do not imply commercial experience with every tool. No unverified performance or usage metrics are claimed here.
 
-Open to Backend, Integration, Automation and Application Support engineering roles.
+Open to Backend, Integration, Automation and Application Support engineering roles. English C1 (self-reported); Saint Petersburg Polytechnic University, Information Systems and Technologies, expected graduation 2027.
 
 [Portfolio](https://dizzyz7.github.io/dimashjanibekov.github.io/) · [Telegram @dizzy_dev](https://t.me/dizzy_dev)
