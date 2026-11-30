@@ -16,6 +16,27 @@ Independent marketplace MVP. Public product: [dotaex.ru](https://dotaex.ru/). So
 
 HoReCa: support and automation across existing systems for five restaurant chains; CRM/helpdesk integrations, migration and troubleshooting. MedTech: web integrations, incident investigation and application security remediation. These cases are based on career history, not public customer source code. No unsupported percentages or customer volumes.
 
+## Verified source and regression artifacts
+
+| Competency | Artifact | Scope |
+| --- | --- | --- |
+| Python API race handling | [ChainScribe regression tests](https://github.com/DizzyZ7/ChainScribe-API/blob/main/blog/tests/test_missing_resource_handling.py), [PR #5](https://github.com/DizzyZ7/ChainScribe-API/pull/5) | Four named scenarios for a resource disappearing between lookup and mutation; expected HTTP 404 rather than 500. |
+| Atomic resource creation and audit | [StormRelay integration test](https://github.com/DizzyZ7/StormRelay/blob/main/tests/integration/atomic_creation_test.go), [PR #57](https://github.com/DizzyZ7/StormRelay/pull/57) | Transaction boundary and audit consistency. |
+| Tenant isolation | [StormRelay boundary tests](https://github.com/DizzyZ7/StormRelay/blob/main/tests/integration/tenant_boundary_test.go), [PR #55](https://github.com/DizzyZ7/StormRelay/pull/55) | Tenant-scoped source API and concurrent provisioning scenarios. |
+| Go quality gates | [StormRelay CI](https://github.com/DizzyZ7/StormRelay/blob/main/.github/workflows/ci.yml), [SignalBox CI](https://github.com/DizzyZ7/SignalBox/blob/main/.github/workflows/ci.yml) | Race detector in StormRelay, formatting, vet, tests and builds; shell checks in SignalBox. |
+| Durable queue design | [Zvuk queue](https://github.com/DizzyZ7/Zvuk/blob/main/app/services/queue.py), [PR #9](https://github.com/DizzyZ7/Zvuk/pull/9) | PostgreSQL notifications are wake-up hints, not durable messages; SQL jobs and orphaned leases. |
+| Duplicate delivery, isolation and concurrency | [Zvuk DB integration tests](https://github.com/DizzyZ7/Zvuk/blob/main/tests/test_database_integration.py) | Duplicate callbacks, retry, queue limits, user isolation and independent delivery markers. |
+| Security-oriented CLI regression testing | [Sentinel CLI tests](https://github.com/DizzyZ7/Sentinel/blob/main/tests/test_local_cli.py), [PR #27](https://github.com/DizzyZ7/Sentinel/pull/27) | Redaction, changed-file selection, baseline fingerprints, policy exit codes and unsafe-file handling. |
+| Async processing | [Support Orchestrator Celery configuration](https://github.com/DizzyZ7/Intelligent-Support-Orchestrator-with-RAG-Async-Processing/blob/main/app/core/celery_app.py) | Redis broker and result backend; retrieval quality still unmeasured. |
+| Network monitoring | [TelcoNet entrypoint](https://github.com/DizzyZ7/TelcoNet-Guardian/blob/main/app/main.py) | Async monitoring loop, SLA and Prometheus integration; no carrier-scale deployment claimed. |
+| Computer vision | [Dodo CV implementation](https://github.com/DizzyZ7/dodo-cv-table-detector/blob/main/main.py) | ROI, background modeling and structured outputs; no measured model accuracy claimed. |
+| Backend application composition | [WorkNest factory](https://github.com/DizzyZ7/worknest-api/blob/main/app/app_factory.py) | FastAPI factory and router; startup schema creation needs a migration-first review before production claims. |
+| Developer tooling | [ForgeQuorum package configuration](https://github.com/DizzyZ7/Forge-Quorum/blob/main/pyproject.toml) | Python CLI entrypoint; autonomy and client compatibility not established by this artifact. |
+| .NET foundation / delivery | [CargoPulse CI](https://github.com/DizzyZ7/CargoPulse/blob/main/.github/workflows/ci.yml), [PR #1](https://github.com/DizzyZ7/CargoPulse/pull/1) | Locked restore, formatting, build, vulnerability checks and container builds; foundation only, not a logistics platform in operation. |
+| Self-hosted backend | [HomeLedger Compose](https://github.com/DizzyZ7/home-ledger/blob/main/docker-compose.yml) | PostgreSQL and service health checks; runtime verification pending. |
+
+These are inspected source files and merged PR records. Test definitions and workflow configurations are not claims of a fresh passing test run. Historical PR status does not establish current coverage, reliability or production readiness.
+
 ## Review queue
 
-SignalBox, StormRelay, QA Microservices E2E, Intelligent Support Orchestrator and other repositories require additional source and test-run verification before their detailed implementation claims are added to this index. A configured test or coverage threshold is not a measured result.
+QA Microservices E2E, SignalBox delivery internals, RAG retrieval quality and other repositories require deeper source and test-run verification. Private products remain private; no internal source links or documents are published. A configured test or coverage threshold is not a measured result.
