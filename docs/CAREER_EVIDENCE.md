@@ -1,6 +1,6 @@
 # Engineering evidence · Доказательства компетенций
 
-Review date: 2026-12-01. Independent projects are not commercial employment. Source review confirms implementation artifacts, not successful execution of tests or production scale.
+Review dates: 2026-12-01–2026-12-04. Independent projects are not commercial employment. Source review confirms implementation artifacts, not successful execution of tests or production scale.
 
 | Competency | Public evidence | What to inspect |
 | --- | --- | --- |
@@ -37,6 +37,28 @@ HoReCa: support and automation across existing systems for five restaurant chain
 
 These are inspected source files and merged PR records. Test definitions and workflow configurations are not claims of a fresh passing test run. Historical PR status does not establish current coverage, reliability or production readiness.
 
+## Engineering review paths
+
+[Static bilingual review index](https://dizzyz7.github.io/dimashjanibekov.github.io/engineering.html) connects seven career directions to thirteen engineering cases, including commercial history and team projects. All case pages disclose their evidence limits.
+
+| Topic | Review links | Evidence boundary |
+| --- | --- | --- |
+| Webhook delivery | [Claim and lease](https://github.com/DizzyZ7/SignalBox/blob/main/internal/storage/delivery_jobs.go), [atomic HTTP history](https://github.com/DizzyZ7/SignalBox/blob/main/internal/storage/delivery_history.go), [lease regression](https://github.com/DizzyZ7/SignalBox/blob/main/internal/storage/delivery_lease_test.go) | Stale worker fencing, retry and recorded results; at-least-once, not exactly-once. |
+| Delivery analytics | [Analytics definitions](https://github.com/DizzyZ7/SignalBox/blob/main/docs/DELIVERY_ANALYTICS.md), [integration test](https://github.com/DizzyZ7/SignalBox/blob/main/internal/storage/delivery_analytics_test.go) | P50/P95 include queue and retry time; not measured production latency. |
+| Security-oriented scanning | [Local scan](https://github.com/DizzyZ7/Sentinel/blob/main/app/services/local_scan.py), [SARIF](https://github.com/DizzyZ7/Sentinel/blob/main/app/services/local_sarif.py) | Git-aware discovery, redaction and baseline comparison; unconfirmed candidates. |
+| Controlled developer workflows | [Runner](https://github.com/DizzyZ7/Forge-Quorum/blob/main/src/forgequorum/swarm.py), [scheduler](https://github.com/DizzyZ7/Forge-Quorum/blob/main/src/forgequorum/scheduler.py), [trust model](https://github.com/DizzyZ7/Forge-Quorum/blob/main/docs/ARCHITECTURE.md) | Explicit execution; worktrees are not a security sandbox; token reservations are not a monetary cap. |
+| Offline speech | [Speech engines](https://github.com/DizzyZ7/voice_project_rhvoice/blob/main/app/core/speech.py), [orchestration](https://github.com/DizzyZ7/voice_project_rhvoice/blob/main/app/services/orchestrator_api.py) | Team competition project; offline engines and alert state, no measured industrial safety or latency claim. |
+| AI evaluation | [Context extractor](https://github.com/DizzyZ7/GAZPROM_Intelligence_Cup_2026/blob/main/cases/ai-agent/mvp/ticket_context.py), [v2.3 benchmark](https://github.com/DizzyZ7/GAZPROM_Intelligence_Cup_2026/blob/main/cases/ai-agent/mvp/benchmarks/pulse-context-v2.3/README.md) | Synthetic holdout: all 120 reference pairs missed; pairwise F1=0; embedding provider not invoked on holdout. Experimental promotion rejected. Report reviewed, not reproduced. |
+| Game backend | [PokePulse case](https://dizzyz7.github.io/dimashjanibekov.github.io/cases/pokepulse.html) | Private source review: wave transaction, persisted expiry, conditional capture and test definition. No private code or infrastructure details. |
+
+### Browser-only architecture demonstrations
+
+- [SignalBox: HTTP retry and lease recovery](https://dizzyz7.github.io/dimashjanibekov.github.io/cases/signalbox.html#interactive-demo).
+- [Zvuk: duplicate callbacks and worker recovery](https://dizzyz7.github.io/dimashjanibekov.github.io/cases/zvuk.html#interactive-demo).
+- [Dota Exchange: settlement and refund](https://dizzyz7.github.io/dimashjanibekov.github.io/cases/dota-exchange.html#interactive-demo) — simplified sample ledger without fees or real payments.
+
+These deterministic scenarios are educational; they do not call production services or reproduce backend integration tests.
+
 ## Review queue
 
-QA Microservices E2E, SignalBox delivery internals, RAG retrieval quality and other repositories require deeper source and test-run verification. Private products remain private; no internal source links or documents are published. A configured test or coverage threshold is not a measured result.
+QA Microservices E2E, RAG retrieval quality, ChainScribe API and remaining repositories require deeper source and test-run verification. SignalBox delivery internals have been reviewed, but current integration tests and live delivery have not been independently executed. Private products remain private; no internal source links or documents are published. A configured test or coverage threshold is not a measured result.
